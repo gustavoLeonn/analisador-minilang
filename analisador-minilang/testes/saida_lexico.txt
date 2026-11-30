@@ -1,0 +1,5 @@
+MINILANG - ANALISADOR LEXICO, SINTATICO E SEMANTICO
+Arquivo: erro_lexico.min
+
+[ERRO LEXICO] Linha 1, coluna 17: caractere nao reconhecido '@'
+Resultado: REJEITADO na analise lexica.

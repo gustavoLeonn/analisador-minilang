@@ -1,0 +1,27 @@
+MINILANG - ANALISADOR LEXICO, SINTATICO E SEMANTICO
+Arquivo: escopo.min
+
+[LEXICO] Concluido: 22 token(s) reconhecido(s).
+[SINTATICO] Codigo reconhecido pela gramatica.
+
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Programa
+  Declaracao int valor [1:5]
+    Inteiro 10 [1:13]
+  Bloco [2:1]
+    Declaracao bool valor [3:10]
+      Booleano true [3:18]
+    Print [4:5]
+      Variavel valor [4:11]
+  Print [6:1]
+    Variavel valor [6:7]
+
+=== TABELA DE SIMBOLOS ===
+NOME             TIPO       ESCOPO       NIVEL    LINHA   
+------------------------------------------------------------
+valor            INT        global       0        1       
+valor            BOOL       bloco-1      1        3       
+
+=== RESULTADO SEMANTICO ===
+[SEMANTICO] Nenhum erro semantico encontrado.
+RESULTADO FINAL: ACEITO.

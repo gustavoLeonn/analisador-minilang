@@ -1,0 +1,17 @@
+// Exemplo com declaracoes, expressoes, if/else e while
+int idade = 20;
+int pontos;
+bool ativo = true;
+
+pontos = idade + 2 * 3;
+
+if (pontos >= 26 && ativo) {
+    bool aprovado = true;
+    print(pontos);
+} else {
+    print(0);
+}
+
+while (idade > 18) {
+    idade = idade - 1;
+}

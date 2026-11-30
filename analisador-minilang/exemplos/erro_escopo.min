@@ -1,0 +1,4 @@
+{
+    int temporaria = 7;
+}
+print(temporaria);

@@ -1,0 +1,6 @@
+MINILANG - ANALISADOR LEXICO, SINTATICO E SEMANTICO
+Arquivo: erro_sintatico.min
+
+[LEXICO] Concluido: 9 token(s) reconhecido(s).
+[ERRO SINTATICO] Linha 1, coluna 14: esperada expressao
+Resultado: REJEITADO na analise sintatica.

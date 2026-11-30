@@ -1,0 +1,160 @@
+package mini.compiler;
+
+import java.util.ArrayList;
+import java.util.List;
+import java_cup.runtime.Symbol;
+
+parser code {:
+    public boolean encontrouErroSintatico = false;
+
+    @Override
+    public void syntax_error(Symbol token) {
+        encontrouErroSintatico = true;
+        System.err.println("[ERRO SINTATICO] Linha " + token.left + ", coluna " + token.right
+            + ": token inesperado " + token.sym + ".");
+    }
+
+    @Override
+    public void report_error(String message, Object info) {
+        encontrouErroSintatico = true;
+        if (info instanceof Symbol token) {
+            System.err.println("[ERRO SINTATICO] Linha " + token.left + ", coluna " + token.right + ": " + message);
+        } else {
+            System.err.println("[ERRO SINTATICO] " + message);
+        }
+    }
+:};
+
+/* Palavras reservadas e pontuacao. */
+terminal INT, BOOL, IF, ELSE, WHILE, PRINT, TRUE, FALSE;
+terminal PLUS, MINUS, STAR, SLASH;
+terminal ASSIGN, EQUAL, NOT_EQUAL, LESS, LESS_EQUAL, GREATER, GREATER_EQUAL;
+terminal AND, OR, NOT;
+terminal LEFT_PAREN, RIGHT_PAREN, LEFT_BRACE, RIGHT_BRACE, SEMICOLON;
+terminal String IDENTIFIER;
+terminal Integer NUMBER;
+
+/* Tipos dos nao-terminais. */
+non terminal Ast.Program program;
+non terminal List statements;
+non terminal Ast.Stmt statement, declaration, assignment, print_statement, if_statement, while_statement;
+non terminal Ast.Block block;
+non terminal String type;
+non terminal Ast.Expr expression, or_expression, and_expression, equality_expression;
+non terminal Ast.Expr relational_expression, additive_expression, multiplicative_expression;
+non terminal Ast.Expr unary_expression, primary_expression;
+
+start with program;
+
+program ::= statements:s
+            {: RESULT = new Ast.Program(s, 1, 1); :}
+          ;
+
+statements ::= statements:s statement:st
+               {: s.add(st); RESULT = s; :}
+             | /* vazio */
+               {: RESULT = new ArrayList(); :}
+             ;
+
+statement ::= declaration:d       {: RESULT = d; :}
+            | assignment:a        {: RESULT = a; :}
+            | print_statement:p   {: RESULT = p; :}
+            | if_statement:i      {: RESULT = i; :}
+            | while_statement:w   {: RESULT = w; :}
+            | block:b             {: RESULT = b; :}
+            ;
+
+type ::= INT  {: RESULT = "int"; :}
+       | BOOL {: RESULT = "bool"; :}
+       ;
+
+declaration ::= type:t IDENTIFIER:id SEMICOLON
+                 {: RESULT = new Ast.VarDecl(t, id, null, idleft, idright); :}
+               | type:t IDENTIFIER:id ASSIGN expression:e SEMICOLON
+                 {: RESULT = new Ast.VarDecl(t, id, e, idleft, idright); :}
+               ;
+
+assignment ::= IDENTIFIER:id ASSIGN expression:e SEMICOLON
+               {: RESULT = new Ast.Assign(id, e, idleft, idright); :}
+             ;
+
+print_statement ::= PRINT:p LEFT_PAREN expression:e RIGHT_PAREN SEMICOLON
+                    {: RESULT = new Ast.Print(e, pleft, pright); :}
+                  ;
+
+if_statement ::= IF:k LEFT_PAREN expression:e RIGHT_PAREN block:t
+                 {: RESULT = new Ast.If(e, t, null, kleft, kright); :}
+               | IF:k LEFT_PAREN expression:e RIGHT_PAREN block:t ELSE block:f
+                 {: RESULT = new Ast.If(e, t, f, kleft, kright); :}
+               ;
+
+while_statement ::= WHILE:k LEFT_PAREN expression:e RIGHT_PAREN block:b
+                    {: RESULT = new Ast.While(e, b, kleft, kright); :}
+                  ;
+
+block ::= LEFT_BRACE:l statements:s RIGHT_BRACE
+          {: RESULT = new Ast.Block(s, lleft, lright); :}
+        ;
+
+expression ::= or_expression:e {: RESULT = e; :};
+
+or_expression ::= or_expression:l OR:o and_expression:r
+                  {: RESULT = new Ast.Binary(l, "||", r, oleft, oright); :}
+                | and_expression:e {: RESULT = e; :}
+                ;
+
+and_expression ::= and_expression:l AND:o equality_expression:r
+                    {: RESULT = new Ast.Binary(l, "&&", r, oleft, oright); :}
+                  | equality_expression:e {: RESULT = e; :}
+                  ;
+
+equality_expression ::= equality_expression:l EQUAL:o relational_expression:r
+                         {: RESULT = new Ast.Binary(l, "==", r, oleft, oright); :}
+                       | equality_expression:l NOT_EQUAL:o relational_expression:r
+                         {: RESULT = new Ast.Binary(l, "!=", r, oleft, oright); :}
+                       | relational_expression:e {: RESULT = e; :}
+                       ;
+
+relational_expression ::= relational_expression:l LESS:o additive_expression:r
+                          {: RESULT = new Ast.Binary(l, "<", r, oleft, oright); :}
+                        | relational_expression:l LESS_EQUAL:o additive_expression:r
+                          {: RESULT = new Ast.Binary(l, "<=", r, oleft, oright); :}
+                        | relational_expression:l GREATER:o additive_expression:r
+                          {: RESULT = new Ast.Binary(l, ">", r, oleft, oright); :}
+                        | relational_expression:l GREATER_EQUAL:o additive_expression:r
+                          {: RESULT = new Ast.Binary(l, ">=", r, oleft, oright); :}
+                        | additive_expression:e {: RESULT = e; :}
+                        ;
+
+additive_expression ::= additive_expression:l PLUS:o multiplicative_expression:r
+                        {: RESULT = new Ast.Binary(l, "+", r, oleft, oright); :}
+                      | additive_expression:l MINUS:o multiplicative_expression:r
+                        {: RESULT = new Ast.Binary(l, "-", r, oleft, oright); :}
+                      | multiplicative_expression:e {: RESULT = e; :}
+                      ;
+
+multiplicative_expression ::= multiplicative_expression:l STAR:o unary_expression:r
+                              {: RESULT = new Ast.Binary(l, "*", r, oleft, oright); :}
+                            | multiplicative_expression:l SLASH:o unary_expression:r
+                              {: RESULT = new Ast.Binary(l, "/", r, oleft, oright); :}
+                            | unary_expression:e {: RESULT = e; :}
+                            ;
+
+unary_expression ::= NOT:o unary_expression:e
+                     {: RESULT = new Ast.Unary("!", e, oleft, oright); :}
+                   | MINUS:o unary_expression:e
+                     {: RESULT = new Ast.Unary("-", e, oleft, oright); :}
+                   | primary_expression:e {: RESULT = e; :}
+                   ;
+
+primary_expression ::= NUMBER:n
+                       {: RESULT = new Ast.IntLiteral(n.intValue(), nleft, nright); :}
+                     | TRUE:t
+                       {: RESULT = new Ast.BoolLiteral(true, tleft, tright); :}
+                     | FALSE:f
+                       {: RESULT = new Ast.BoolLiteral(false, fleft, fright); :}
+                     | IDENTIFIER:id
+                       {: RESULT = new Ast.Variable(id, idleft, idright); :}
+                     | LEFT_PAREN expression:e RIGHT_PAREN
+                       {: RESULT = e; :}
+                     ;

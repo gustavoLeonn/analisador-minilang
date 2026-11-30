@@ -1,0 +1,26 @@
+DEPENDENCIAS PARA GERAR A VERSAO JFLEX + JCUP
+
+A execucao comum (run.bat / run.sh) nao precisa de bibliotecas externas: requer JDK 17+.
+
+Para regenerar o scanner e o parser a partir dos arquivos de especificacao, coloque nesta
+pasta os seguintes arquivos:
+
+1. jflex-full-1.9.1.jar
+   JFlex 1.9.1 - site oficial: https://jflex.de/
+
+2. java-cup-11b-20160615-1.jar
+   Gerador Java CUP 11b -20160615-1.
+   Maven Central:
+   https://repo.maven.apache.org/maven2/com/github/vbmacher/java-cup/11b-20160615-1/java-cup-11b-20160615-1.jar
+
+3. java-cup-runtime-11b-20160615-1.jar
+   Biblioteca de execucao do Java CUP.
+   Maven Central:
+   https://repo.maven.apache.org/maven2/com/github/vbmacher/java-cup-runtime/11b-20160615-1/java-cup-runtime-11b-20160615-1.jar
+
+Depois de adicionar os tres arquivos, execute:
+  Windows: gerar.bat
+  Linux/macOS: ./gerar.sh
+
+Os fontes gerados (LexerCup.java, parser.java e sym.java) ficam em src/mini/compiler.
+Os JARs nao foram incluidos no pacote: sao ferramentas externas do gerador.

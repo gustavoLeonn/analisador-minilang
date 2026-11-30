@@ -1,0 +1,6 @@
+int idade = true;
+nota = 10;
+bool ativo = 5;
+if (idade) {
+    print(ativo);
+}

@@ -1,0 +1,6 @@
+int valor = 10;
+{
+    bool valor = true;
+    print(valor);
+}
+print(valor);

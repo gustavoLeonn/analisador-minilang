@@ -1,0 +1,34 @@
+MINILANG - ANALISADOR LEXICO, SINTATICO E SEMANTICO
+Arquivo: erro_semantico.min
+
+[LEXICO] Concluido: 25 token(s) reconhecido(s).
+[SINTATICO] Codigo reconhecido pela gramatica.
+
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Programa
+  Declaracao int idade [1:5]
+    Booleano true [1:13]
+  Atribuicao nota [2:1]
+    Inteiro 10 [2:8]
+  Declaracao bool ativo [3:6]
+    Inteiro 5 [3:14]
+  If [4:1]
+    Condicao
+      Variavel idade [4:5]
+    Then
+      Bloco [4:12]
+        Print [5:5]
+          Variavel ativo [5:11]
+
+=== TABELA DE SIMBOLOS ===
+NOME             TIPO       ESCOPO       NIVEL    LINHA   
+------------------------------------------------------------
+idade            INT        global       0        1       
+ativo            BOOL       global       0        3       
+
+=== RESULTADO SEMANTICO ===
+[ERRO SEMANTICO] Linha 1, coluna 13: tipo incompativel em inicializacao de 'idade': esperado int, recebido bool
+[ERRO SEMANTICO] Linha 2, coluna 1: variavel 'nota' nao declarada
+[ERRO SEMANTICO] Linha 3, coluna 14: tipo incompativel em inicializacao de 'ativo': esperado bool, recebido int
+[ERRO SEMANTICO] Linha 4, coluna 5: a condicao de if deve ser bool
+RESULTADO FINAL: REJEITADO - 4 erro(s) semantico(s).

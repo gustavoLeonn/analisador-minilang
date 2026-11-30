@@ -1,0 +1,59 @@
+MINILANG - ANALISADOR LEXICO, SINTATICO E SEMANTICO
+Arquivo: valido.min
+
+[LEXICO] Concluido: 63 token(s) reconhecido(s).
+[SINTATICO] Codigo reconhecido pela gramatica.
+
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Programa
+  Declaracao int idade [2:5]
+    Inteiro 20 [2:13]
+  Declaracao int pontos [3:5]
+  Declaracao bool ativo [4:6]
+    Booleano true [4:14]
+  Atribuicao pontos [6:1]
+    Binario '+' [6:16]
+      Variavel idade [6:10]
+      Binario '*' [6:20]
+        Inteiro 2 [6:18]
+        Inteiro 3 [6:22]
+  If [8:1]
+    Condicao
+      Binario '&&' [8:18]
+        Binario '>=' [8:12]
+          Variavel pontos [8:5]
+          Inteiro 26 [8:15]
+        Variavel ativo [8:21]
+    Then
+      Bloco [8:28]
+        Declaracao bool aprovado [9:10]
+          Booleano true [9:21]
+        Print [10:5]
+          Variavel pontos [10:11]
+    Else
+      Bloco [11:8]
+        Print [12:5]
+          Inteiro 0 [12:11]
+  While [15:1]
+    Condicao
+      Binario '>' [15:14]
+        Variavel idade [15:8]
+        Inteiro 18 [15:16]
+    Corpo
+      Bloco [15:20]
+        Atribuicao idade [16:5]
+          Binario '-' [16:19]
+            Variavel idade [16:13]
+            Inteiro 1 [16:21]
+
+=== TABELA DE SIMBOLOS ===
+NOME             TIPO       ESCOPO       NIVEL    LINHA   
+------------------------------------------------------------
+idade            INT        global       0        2       
+pontos           INT        global       0        3       
+ativo            BOOL       global       0        4       
+aprovado         BOOL       bloco-1      1        9       
+
+=== RESULTADO SEMANTICO ===
+[SEMANTICO] Nenhum erro semantico encontrado.
+RESULTADO FINAL: ACEITO.

@@ -1,0 +1,50 @@
+GRAMATICA LIVRE DE CONTEXTO - MINILANG
+
+Terminais principais:
+INT BOOL IF ELSE WHILE PRINT TRUE FALSE
+IDENTIFIER NUMBER
++ - * / = == != < <= > >= && || !
+( ) { } ;
+
+Nao-terminais:
+Programa, Lista, Comando, Tipo, Bloco, Expressao,
+Ou, E, Igualdade, Relacional, Soma, Produto, Unaria, Primaria
+
+Producao inicial:
+Programa -> Lista
+
+Lista -> Comando Lista | epsilon
+
+Comando -> Declaracao ;
+         | Atribuicao ;
+         | print ( Expressao ) ;
+         | if ( Expressao ) Bloco
+         | if ( Expressao ) Bloco else Bloco
+         | while ( Expressao ) Bloco
+         | Bloco
+
+Declaracao -> Tipo IDENTIFIER
+            | Tipo IDENTIFIER = Expressao
+
+Tipo -> int | bool
+Atribuicao -> IDENTIFIER = Expressao
+Bloco -> { Lista }
+
+Expressao -> Ou
+Ou -> Ou || E | E
+E -> E && Igualdade | Igualdade
+Igualdade -> Igualdade == Relacional
+           | Igualdade != Relacional
+           | Relacional
+Relacional -> Relacional < Soma
+            | Relacional <= Soma
+            | Relacional > Soma
+            | Relacional >= Soma
+            | Soma
+Soma -> Soma + Produto | Soma - Produto | Produto
+Produto -> Produto * Unaria | Produto / Unaria | Unaria
+Unaria -> ! Unaria | - Unaria | Primaria
+Primaria -> NUMBER | true | false | IDENTIFIER | ( Expressao )
+
+Observacao: epsilon representa a lista vazia. A hierarquia dos nao-terminais de expressao
+codifica a precedencia, da menor para a maior: ||, &&, ==/!=, comparacao, +/-, */ e unarios.

@@ -1,0 +1,22 @@
+MINILANG - ANALISADOR LEXICO, SINTATICO E SEMANTICO
+Arquivo: erro_escopo.min
+
+[LEXICO] Concluido: 12 token(s) reconhecido(s).
+[SINTATICO] Codigo reconhecido pela gramatica.
+
+=== ARVORE SINTATICA ABSTRATA (AST) ===
+Programa
+  Bloco [1:1]
+    Declaracao int temporaria [2:9]
+      Inteiro 7 [2:22]
+  Print [4:1]
+    Variavel temporaria [4:7]
+
+=== TABELA DE SIMBOLOS ===
+NOME             TIPO       ESCOPO       NIVEL    LINHA   
+------------------------------------------------------------
+temporaria       INT        bloco-1      1        2       
+
+=== RESULTADO SEMANTICO ===
+[ERRO SEMANTICO] Linha 4, coluna 7: variavel 'temporaria' nao declarada
+RESULTADO FINAL: REJEITADO - 1 erro(s) semantico(s).
