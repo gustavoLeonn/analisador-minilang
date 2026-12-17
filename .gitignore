@@ -1,0 +1,20 @@
+# Arquivos compilados e gerados
+*.class
+out/
+bin/
+target/
+
+# JARs de ferramentas externas (JFlex/CUP) — baixar conforme o README
+tools/*.jar
+
+# Logs
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
